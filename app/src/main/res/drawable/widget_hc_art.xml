@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Frame drawn over the cover of the "Honeycomb" widget -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:drawable="@drawable/hc_frame_pressed" />
+    <item
+        android:state_focused="true"
+        android:state_window_focused="true"
+        android:drawable="@drawable/hc_frame_focused" />
+    <item android:drawable="@drawable/hc_frame" />
+</selector>

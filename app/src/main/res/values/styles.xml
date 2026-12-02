@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme">
+        <item name="ivSelectableBackground">@android:drawable/list_selector_background</item>
+        <item name="ivMuted">#aaaaaa</item>
+        <item name="ivPanel">#2a2a2a</item>
+        <item name="ivPlaceholder">#222222</item>
+        <item name="ivAccent">#33b5e5</item>
+        <item name="ivCurrentRow">#33ffffff</item>
+    </style>
+
+    <!-- Experimental light theme, chosen in the settings -->
+    <style name="AppThemeLight" parent="android:Theme.Light">
+        <item name="ivSelectableBackground">@android:drawable/list_selector_background</item>
+        <item name="ivMuted">#666666</item>
+        <item name="ivPanel">#e2e2e2</item>
+        <item name="ivPlaceholder">#cccccc</item>
+        <item name="ivAccent">#0099cc</item>
+        <item name="ivCurrentRow">#22000000</item>
+    </style>
+
+    <!-- Below Android 5.0 these names only exist so the code links; the Material ones come from values-v21 -->
+    <style name="AppThemeMaterial" parent="AppTheme" />
+    <style name="AppThemeMaterialLight" parent="AppThemeLight" />
+</resources>

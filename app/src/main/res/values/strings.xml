@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MTView</string>
+
+    <string name="search_hint">Search YouTube music</string>
+    <string name="search">Search</string>
+    <string name="hint_initial">Search YouTube for songs.\nTap a result to stream the audio, long-press it to add it to a playlist.</string>
+    <string name="no_results">No results for \"%1$s\".</string>
+    <string name="error_network">Could not get results from any server. Check your connection and try again.</string>
+
+    <string name="stream_loading">Finding audio stream...</string>
+    <string name="stream_buffering">Buffering...</string>
+    <string name="stream_failed">Could not find an audio stream. Tap play to try again.</string>
+    <string name="stream_error">The audio could not be played. Tap play to try another server.</string>
+
+    <string name="full_length">Length %1$s</string>
+
+    <string name="cd_thumbnail">Video thumbnail</string>
+    <string name="cd_play">Play or pause</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="pref_material_title">Material style</string>
+    <string name="pref_material_summary">Android 5.0 and newer: Material look instead of Holo</string>
+    <string name="cat_playback">Playback</string>
+    <string name="cat_appearance">Appearance</string>
+    <string name="pref_notif_progress_title">Progress in notification</string>
+    <string name="pref_notif_progress_summary">Show how far the song is in the notification (updates only while the screen is on)</string>
+    <string name="cat_widgets">Widgets</string>
+    <string name="pref_widget_title">Widget: MTView player</string>
+    <string name="pref_widget_summary">Dark or light look of the regular widget</string>
+    <string name="pref_widget_hc_title">Widget: Honeycomb</string>
+    <string name="pref_widget_hc_summary">Dark or light look of the Honeycomb style widget</string>
+    <string name="style_dark">Dark</string>
+    <string name="style_light">Light</string>
+    <string name="cat_data">Data</string>
+    <string name="pref_autoplay_title">Autoplay</string>
+    <string name="pref_autoplay_summary">On: song ends, next one plays. Off: song stops at end</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_history_summary">Forget the recently played songs</string>
+    <string name="clear_history_confirm">Clear the list of recently played songs?</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="clear_playlists">Clear playlists</string>
+    <string name="clear_playlists_summary">Delete all playlists (downloaded songs stay)</string>
+    <string name="clear_playlists_confirm">Delete ALL playlists?.</string>
+    <string name="playlists_cleared">Playlists deleted</string>
+    <string name="pref_visualizer_title">Visualiser</string>
+    <string name="pref_visualizer_summary">Show a spectrum in the player instead of the video thumbnail (needs the microphone permission, nothing is recorded)</string>
+    <string name="pref_viz_style_title">Visualiser style</string>
+    <string name="pref_viz_style_summary">Tap the visualiser in the player to switch between the styles</string>
+    <string name="pref_viz_color_title">Visualiser colours</string>
+    <string name="pref_viz_color_summary">Theme colour, plain, rainbow, or from green to red by loudness</string>
+    <string name="pref_viz_bars_title">Number of bars</string>
+    <string name="pref_viz_bars_summary">More bars show more detail but use a little more power</string>
+    <string name="pref_viz_fall_title">Fall speed</string>
+    <string name="pref_viz_fall_summary">How fast the bars sink after a beat</string>
+    <string name="pref_viz_fps_title">Frame rate</string>
+    <string name="pref_viz_fps_summary">Battery saver redraws half as often (good for old phones)</string>
+    <string name="visualizer_denied">The visualiser needs the permission</string>
+    <string name="pref_light_title">Light theme</string>
+    <string name="pref_light_summary">use Holo-Light why not</string>
+    <string name="menu_playlists">Playlists</string>
+    <string name="playlists_title">Playlists</string>
+    <string name="playlists_empty">No playlists yet.\nTap \"New playlist\" or long-press a song in the search results.</string>
+    <string name="playlist_empty">This playlist is empty.\nLong-press a search result to add songs.</string>
+    <string name="new_playlist">New playlist</string>
+    <string name="new_playlist_item">New playlist...</string>
+    <string name="playlist_name_hint">Playlist name</string>
+    <string name="remove_song">Remove song</string>
+    <string name="song_removed">Song removed</string>
+    <string name="add_to_playlist">Add to playlist</string>
+    <string name="add_to_playlist_short">+ Playlist</string>
+    <string name="added_to">Added to \"%1$s\"</string>
+    <string name="already_in">Already in \"%1$s\"</string>
+    <string name="name_taken">A playlist with this name already exists.</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm">Delete the playlist \"%1$s\"?</string>
+    <string name="play_all">Play all</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="remove_from_playlist">Remove from playlist</string>
+    <string name="track_position">Track %1$d of %2$d</string>
+    <string name="cd_prev">Previous track</string>
+    <string name="cd_next">Next track</string>
+    <string name="recent_title">Recently played</string>
+    <string name="quick_play">Quick Play</string>
+    <string name="cd_close">Stop playback</string>
+
+    <plurals name="track_count">
+        <item quantity="one">%d track</item>
+        <item quantity="other">%d tracks</item>
+    </plurals>
+
+    <string name="import_playlist">Import from YouTube</string>
+    <string name="import_title">Import YouTube playlist</string>
+    <string name="import_hint">Link, playlist ID, search words or .m3u file</string>
+    <string name="import_loading">Loading playlist...</string>
+    <string name="import_searching">Searching playlists...</string>
+    <string name="import_pick">Choose a playlist</string>
+    <string name="import_no_list">No playlist found in this link.</string>
+    <string name="import_none">No playlists found for \"%1$s\".</string>
+    <string name="import_done">Imported \"%1$s\" (%2$d songs)</string>
+    <string name="import_updated">%1$d new songs added to \"%2$s\"</string>
+    <string name="import_uptodate">\"%1$s\" is already up to date</string>
+    <string name="import_failed">Could not load the playlist:\n%1$s</string>
+    <string name="playlist_hit">%1$s (%2$d songs) - %3$s</string>
+    <string name="update_from_youtube">Update from YouTube</string>
+    <string name="widget_label_hc">MTView player (Honeycomb)</string>
+    <string name="widget_label">MTView player</string>
+    <string name="download">Download</string>
+    <string name="remove_download">Remove download</string>
+    <string name="download_all">Download all</string>
+    <string name="download_started">Downloading %1$s</string>
+    <string name="download_already">Already downloaded</string>
+    <string name="download_removed">Download removed</string>
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_summary">%1$s, %2$s</string>
+    <string name="saved_offline">saved offline</string>
+    <string name="download_progress">%1$d of %2$d</string>
+    <string name="download_finished">Downloaded %1$s</string>
+    <string name="download_finished_failed">Downloaded %1$s, %2$d failed</string>
+    <string name="storage_denied">No storage access: songs are saved inside the app instead of the MTViews folder</string>
+    <string name="cd_download">Download</string>
+    <string name="download_confirm">Download \"%1$s\" for offline listening?</string>
+    <string name="remove_download_confirm">\"%1$s\" is already downloaded. Remove the download?</string>
+    <string name="download_cancel">Cancel</string>
+    <string name="remove_all_downloads">Remove all downloaded songs?</string>
+    <plurals name="song_count">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+    <string name="export_m3u">Export as M3U file</string>
+    <string name="export_done">Saved to %1$s</string>
+    <string name="export_failed">Could not save the file: %1$s</string>
+    <string name="import_choose">Import playlist from</string>
+    <string name="import_m3u_none">No YouTube songs found in %1$s</string>
+    <string name="import_file_missing">File not found: %1$s</string>
+    <string name="select">Select</string>
+    <string name="select_all">All</string>
+    <string name="delete_selected">Delete (%1$d)</string>
+    <string name="remove_selected_confirm">Remove the selected songs from the playlist (%1$d)?</string>
+    <string name="remove_selected_downloads_confirm">Remove the selected downloads (%1$d)?</string>
+    <string name="import_playlist_confirm">Import \"%1$s\" (%2$d songs) as a playlist?</string>
+    <string name="import_action">Import</string>
+    <string name="queue_show">Up next</string>
+    <string name="queue_hide">Hide queue</string>
+    <string name="queue_playing_from">Playing from</string>
+    <string name="queue_this_queue">Current queue</string>
+    <string name="queue_autoplay">Autoplay - related songs</string>
+    <string name="queue_save">Save</string>
+    <string name="queue_saved">Saved \"%1$s\" (%2$d songs)</string>
+    <string name="pref_songs_only_title">Songs only</string>
+    <string name="pref_songs_only_summary">Hide Shorts, live streams and long videos from search and recommendations</string>
+    <string name="pref_max_minutes_title">Longest song</string>
+    <string name="pref_max_minutes_summary">Longer videos are hidden</string>
+    <string name="play_next">Play next</string>
+    <string name="add_to_queue">Add to queue</string>
+    <string name="queued_next">Plays next</string>
+    <string name="queued_end">Added to queue</string>
+    <string name="add_favourite">Add to favourites</string>
+    <string name="remove_favourite">Remove from favourites</string>
+    <string name="favourite_added">Added to favourites</string>
+    <string name="favourite_removed">Removed from favourites</string>
+    <string name="favourites_name">Favourites</string>
+    <string name="repeat_all">Repeat</string>
+    <string name="repeat_one">Repeat 1</string>
+    <string name="repeat_off">Repeat off</string>
+    <string name="continue_playing">Continue: %1$s</string>
+    <string name="drag_handle">Reorder</string>
+    <string name="show_instances">Show server list</string>
+    <string name="no_instances">No servers are available.</string>
+    <string name="clear_cache">Clear temporary files</string>
+    <string name="clear_cache_summary">Clear cached artwork and old unfinished downloads.</string>
+    <string name="cache_cleared">Temporary files cleared</string>
+    <string name="legacy_conversion">Legacy stream conversion</string>
+    <string name="legacy_conversion_summary">Automatic prefers MPEG-4 Visual on ARMv6 with Android 2.3.</string>
+    <string-array name="legacy_conversion_entries">
+        <item>Automatic</item>
+        <item>MPEG-4 Visual</item>
+        <item>H.263 (3GP)</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="legacy_conversion_values">
+        <item>auto</item>
+        <item>mpeg4</item>
+        <item>h263</item>
+        <item>off</item>
+    </string-array>
+    <string name="import_takeout">Import Google Takeout</string>
+    <string name="takeout_select_file">Choose a CSV or ZIP</string>
+    <string name="takeout_enter_path">Enter file path</string>
+    <string name="takeout_path_hint">File path or filename in MTViews</string>
+    <string name="takeout_unreadable">Could not open the selected file.</string>
+    <string name="takeout_empty">No YouTube playlist or library tracks found.</string>
+    <string name="takeout_imported">Imported %1$d lists with %2$d tracks.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colors that differ between the dark and the light theme -->
+    <attr name="ivMuted" format="color" />
+    <attr name="ivPanel" format="color" />
+    <attr name="ivPlaceholder" format="color" />
+    <attr name="ivAccent" format="color" />
+    <attr name="ivCurrentRow" format="color" />
+    <attr name="ivSelectableBackground" format="reference" />
+</resources>

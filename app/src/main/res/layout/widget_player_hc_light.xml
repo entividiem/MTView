@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light version of widget_player_hc.xml. Alternative home screen widget in the style of the Honeycomb music widget:
+     framed cover on the left, striped dark panel with title / artist and prev / play / next.
+     RemoteViews: only simple views allowed. See PlayerWidget.java -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginLeft="13dp"
+        android:foreground="@drawable/widget_hc_art"
+        android:padding="5dp">
+
+        <ImageView
+            android:id="@+id/w_art"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:contentDescription="@string/cd_thumbnail"
+            android:scaleType="centerCrop" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginRight="17dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_hc_panel_light"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/w_info"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingLeft="9dp">
+
+            <TextView
+                android:id="@+id/w_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textColor="#1a1a1a"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/w_author"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textColor="#1a1a1a"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/w_prev"
+            android:layout_width="60dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/widget_hc_button"
+            android:contentDescription="@string/cd_prev"
+            android:paddingLeft="11dp"
+            android:scaleType="center"
+            android:src="@drawable/hc_ic_rewind_dark" />
+
+        <ImageButton
+            android:id="@+id/w_play"
+            android:layout_width="60dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/widget_hc_button"
+            android:contentDescription="@string/cd_play"
+            android:paddingLeft="3dp"
+            android:scaleType="center"
+            android:src="@drawable/hc_ic_play_dark" />
+
+        <ImageButton
+            android:id="@+id/w_next"
+            android:layout_width="60dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/widget_hc_button"
+            android:contentDescription="@string/cd_next"
+            android:paddingRight="5dp"
+            android:scaleType="center"
+            android:src="@drawable/hc_ic_forward_dark" />
+    </LinearLayout>
+
+</LinearLayout>

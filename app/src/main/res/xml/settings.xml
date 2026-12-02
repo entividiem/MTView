@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/cat_playback">
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="autoplay"
+            android:summary="@string/pref_autoplay_summary"
+            android:title="@string/pref_autoplay_title" />
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="notification_progress"
+            android:summary="@string/pref_notif_progress_summary"
+            android:title="@string/pref_notif_progress_title" />
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="songs_only"
+            android:summary="@string/pref_songs_only_summary"
+            android:title="@string/pref_songs_only_title" />
+        <ListPreference
+            android:defaultValue="15"
+            android:dependency="songs_only"
+            android:entries="@array/max_minutes_entries"
+            android:entryValues="@array/max_minutes_values"
+            android:key="max_minutes"
+            android:summary="@string/pref_max_minutes_summary"
+            android:title="@string/pref_max_minutes_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="cat_appearance"
+        android:title="@string/cat_appearance">
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="visualizer"
+            android:summary="@string/pref_visualizer_summary"
+            android:title="@string/pref_visualizer_title" />
+        <ListPreference
+            android:defaultValue="bars"
+            android:dependency="visualizer"
+            android:entries="@array/viz_style_entries"
+            android:entryValues="@array/viz_style_values"
+            android:key="viz_style"
+            android:summary="@string/pref_viz_style_summary"
+            android:title="@string/pref_viz_style_title" />
+        <ListPreference
+            android:defaultValue="accent"
+            android:dependency="visualizer"
+            android:entries="@array/viz_color_entries"
+            android:entryValues="@array/viz_color_values"
+            android:key="viz_color"
+            android:summary="@string/pref_viz_color_summary"
+            android:title="@string/pref_viz_color_title" />
+        <ListPreference
+            android:defaultValue="28"
+            android:dependency="visualizer"
+            android:entries="@array/viz_bars_entries"
+            android:entryValues="@array/viz_bars_values"
+            android:key="viz_bars"
+            android:summary="@string/pref_viz_bars_summary"
+            android:title="@string/pref_viz_bars_title" />
+        <ListPreference
+            android:defaultValue="normal"
+            android:dependency="visualizer"
+            android:entries="@array/viz_fall_entries"
+            android:entryValues="@array/viz_fall_values"
+            android:key="viz_fall"
+            android:summary="@string/pref_viz_fall_summary"
+            android:title="@string/pref_viz_fall_title" />
+        <ListPreference
+            android:defaultValue="smooth"
+            android:dependency="visualizer"
+            android:entries="@array/viz_fps_entries"
+            android:entryValues="@array/viz_fps_values"
+            android:key="viz_fps"
+            android:summary="@string/pref_viz_fps_summary"
+            android:title="@string/pref_viz_fps_title" />
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="light_theme"
+            android:summary="@string/pref_light_summary"
+            android:title="@string/pref_light_title" />
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="material_theme"
+            android:summary="@string/pref_material_summary"
+            android:title="@string/pref_material_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_widgets">
+        <ListPreference
+            android:defaultValue="dark"
+            android:entries="@array/widget_style_entries"
+            android:entryValues="@array/widget_style_values"
+            android:key="widget_style"
+            android:summary="@string/pref_widget_summary"
+            android:title="@string/pref_widget_title" />
+        <ListPreference
+            android:defaultValue="dark"
+            android:entries="@array/widget_style_entries"
+            android:entryValues="@array/widget_style_values"
+            android:key="widget_style_hc"
+            android:summary="@string/pref_widget_hc_summary"
+            android:title="@string/pref_widget_hc_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_data">
+        <ListPreference android:key="legacy_conversion" android:defaultValue="auto"
+            android:title="@string/legacy_conversion" android:summary="@string/legacy_conversion_summary"
+            android:entries="@array/legacy_conversion_entries" android:entryValues="@array/legacy_conversion_values" />
+        <Preference android:key="show_instances" android:title="@string/show_instances" />
+        <Preference android:key="clear_cache" android:title="@string/clear_cache"
+            android:summary="@string/clear_cache_summary" />
+        <Preference
+            android:key="clear_history"
+            android:summary="@string/clear_history_summary"
+            android:title="@string/clear_history" />
+        <Preference
+            android:key="clear_playlists"
+            android:summary="@string/clear_playlists_summary"
+            android:title="@string/clear_playlists" />
+    </PreferenceCategory>
+</PreferenceScreen>

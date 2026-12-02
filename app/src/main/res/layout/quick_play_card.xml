@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="112dp"
+    android:layout_height="wrap_content"
+    android:layout_marginRight="6dp"
+    android:background="?attr/ivSelectableBackground"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:padding="4dp">
+    <ImageView
+        android:id="@+id/quick_play_art"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="?attr/ivPlaceholder"
+        android:scaleType="centerCrop" />
+    <TextView
+        android:id="@+id/quick_play_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:paddingTop="4dp"
+        android:singleLine="true"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+</LinearLayout>

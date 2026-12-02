@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="widget_style_entries">
+        <item>@string/style_dark</item>
+        <item>@string/style_light</item>
+    </string-array>
+    <string-array name="widget_style_values">
+        <item>dark</item>
+        <item>light</item>
+    </string-array>
+    <string-array name="viz_style_entries">
+        <item>Bars</item>
+        <item>Bars with peaks</item>
+        <item>Mirrored</item>
+        <item>Line</item>
+        <item>Circle</item>
+    </string-array>
+    <string-array name="viz_style_values">
+        <item>bars</item>
+        <item>peaks</item>
+        <item>mirror</item>
+        <item>line</item>
+        <item>circle</item>
+    </string-array>
+    <string-array name="viz_color_entries">
+        <item>Theme colour</item>
+        <item>White / black</item>
+        <item>Rainbow</item>
+        <item>By loudness</item>
+    </string-array>
+    <string-array name="viz_color_values">
+        <item>accent</item>
+        <item>plain</item>
+        <item>rainbow</item>
+        <item>level</item>
+    </string-array>
+    <string-array name="viz_bars_entries">
+        <item>Few (16)</item>
+        <item>Normal (28)</item>
+        <item>Many (48)</item>
+    </string-array>
+    <string-array name="viz_bars_values">
+        <item>16</item>
+        <item>28</item>
+        <item>48</item>
+    </string-array>
+    <string-array name="viz_fall_entries">
+        <item>Fast</item>
+        <item>Normal</item>
+        <item>Slow</item>
+    </string-array>
+    <string-array name="viz_fall_values">
+        <item>fast</item>
+        <item>normal</item>
+        <item>slow</item>
+    </string-array>
+    <string-array name="viz_fps_entries">
+        <item>Smooth (25 per second)</item>
+        <item>Battery saver (12 per second)</item>
+    </string-array>
+    <string-array name="viz_fps_values">
+        <item>smooth</item>
+        <item>saver</item>
+    </string-array>
+    <string-array name="max_minutes_entries">
+        <item>10 minutes</item>
+        <item>15 minutes</item>
+        <item>30 minutes</item>
+        <item>No limit</item>
+    </string-array>
+    <string-array name="max_minutes_values">
+        <item>10</item>
+        <item>15</item>
+        <item>30</item>
+        <item>0</item>
+    </string-array>
+</resources>

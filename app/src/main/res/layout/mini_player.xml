@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Included at the bottom of the list screens; see MiniPlayer.java -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mini_player"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/ivPanel"
+    android:clickable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="6dp"
+    android:visibility="gone">
+
+    <ImageView
+        android:id="@+id/mini_art"
+        android:layout_width="64dp"
+        android:layout_height="36dp"
+        android:background="?attr/ivPlaceholder"
+        android:contentDescription="@string/cd_thumbnail"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/mini_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/mini_author"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:textColor="?attr/ivMuted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/mini_play"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?attr/ivSelectableBackground"
+        android:contentDescription="@string/cd_play"
+        android:src="@android:drawable/ic_media_play" />
+
+    <ImageButton
+        android:id="@+id/mini_close"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?attr/ivSelectableBackground"
+        android:contentDescription="@string/cd_close"
+        android:src="@android:drawable/ic_menu_close_clear_cancel" />
+
+</LinearLayout>
