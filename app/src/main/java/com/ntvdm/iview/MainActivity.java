@@ -24,7 +24,10 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Search bar + result list. Tapping a result opens {@link PlayerActivity} with all results as
@@ -52,6 +55,13 @@ public class MainActivity extends Activity {
     private View historyHeader;
     private LinearLayout quickPlayTracks;
     private int quickPlayRevision = -1;
+    private View forYouSection;
+    private LinearLayout forYouTracks;
+    private TextView forYouStatus;
+    private ForYouTask forYouTask;
+    private List<Track> forYouResults;
+    private final List<String> forYouSeedIds = new ArrayList<String>();
+    private long forYouRetryAt;
     private TextView continueRow;
     private MiniPlayer miniPlayer;
     private boolean searched;          // a search was started; the list shows its results
@@ -102,6 +112,9 @@ public class MainActivity extends Activity {
         adapter = new TrackAdapter(this);
         historyHeader = getLayoutInflater().inflate(R.layout.home_history_header, listView, false);
         quickPlayTracks = (LinearLayout) historyHeader.findViewById(R.id.quick_play_tracks);
+        forYouSection = historyHeader.findViewById(R.id.for_you_section);
+        forYouTracks = (LinearLayout) historyHeader.findViewById(R.id.for_you_tracks);
+        forYouStatus = (TextView) historyHeader.findViewById(R.id.for_you_status);
         historyHeader.setVisibility(View.GONE);
         listView.addHeaderView(historyHeader, null, false);
         playlistHeader = new LinearLayout(this);
@@ -281,6 +294,10 @@ public class MainActivity extends Activity {
         if (playlistsTask != null) {
             playlistsTask.cancel(true);
         }
+        if (forYouTask != null) {
+            forYouTask.cancel(true);
+            forYouTask = null;
+        }
         dismissBusy();
         super.onDestroy();
     }
@@ -324,13 +341,19 @@ public class MainActivity extends Activity {
     /** The last played songs (at most HistoryStore.MAX_ENTRIES), or the hint text if there are none. */
     private void showHistory() {
         List<Track> recent = HistoryStore.recent();
-        if (recent.isEmpty()) {
+        List<Track> seeds = forYouSeeds();
+        if (recent.isEmpty() && seeds.isEmpty()) {
             showStatus(getString(R.string.hint_initial));
             return;
         }
         showingHistory = true;
-        historyTop = recent.get(0).videoId;
+        historyTop = recent.isEmpty() ? null : recent.get(0).videoId;
         refreshQuickPlay();
+        int historyVisibility = recent.isEmpty() ? View.GONE : View.VISIBLE;
+        historyHeader.findViewById(R.id.quick_play_heading).setVisibility(historyVisibility);
+        historyHeader.findViewById(R.id.quick_play_scroll).setVisibility(historyVisibility);
+        historyHeader.findViewById(R.id.recent_heading).setVisibility(historyVisibility);
+        refreshForYou(seeds);
         adapter.setItems(recent);
         listView.setSelection(0);
         progress.setVisibility(View.GONE);
@@ -343,12 +366,15 @@ public class MainActivity extends Activity {
         int revision = HistoryStore.revision();
         if (quickPlayRevision == revision) return;
         quickPlayRevision = revision;
-        final List<Track> tracks = HistoryStore.quickPlay(9);
-        quickPlayTracks.removeAllViews();
+        showTrackCards(quickPlayTracks, HistoryStore.quickPlay(9));
+    }
+
+    private void showTrackCards(LinearLayout row, final List<Track> tracks) {
+        row.removeAllViews();
         for (int i = 0; i < tracks.size(); i++) {
             final int position = i;
             final Track track = tracks.get(i);
-            View card = getLayoutInflater().inflate(R.layout.quick_play_card, quickPlayTracks, false);
+            View card = getLayoutInflater().inflate(R.layout.quick_play_card, row, false);
             ((TextView) card.findViewById(R.id.quick_play_title)).setText(track.title);
             ImageLoader.load(track.thumbSmall, (ImageView) card.findViewById(R.id.quick_play_art));
             card.setOnClickListener(new View.OnClickListener() {
@@ -360,7 +386,107 @@ public class MainActivity extends Activity {
                     }
                 }
             });
-            quickPlayTracks.addView(card);
+            row.addView(card);
+        }
+    }
+
+    private List<Track> forYouSeeds() {
+        ArrayList<Track> seeds = new ArrayList<Track>();
+        Set<String> used = new HashSet<String>();
+        PlaylistStore.Playlist liked = PlaylistStore.find(getString(R.string.favourites_name));
+        long day = System.currentTimeMillis() / 86400000L;
+        if (liked != null) addForYouSeed(liked.tracks, day, seeds, used);
+        addForYouSeed(HistoryStore.quickPlay(9), 0, seeds, used);
+        List<PlaylistStore.Playlist> playlists = PlaylistStore.all();
+        for (int i = 0; i < playlists.size(); i++) {
+            PlaylistStore.Playlist playlist = playlists.get((int) ((day + i) % playlists.size()));
+            if (playlist != liked && addForYouSeed(playlist.tracks, day, seeds, used)) break;
+        }
+        return seeds;
+    }
+
+    private static boolean addForYouSeed(List<Track> source, long offset, List<Track> seeds,
+                                        Set<String> used) {
+        for (int i = 0; i < source.size(); i++) {
+            Track track = source.get((int) ((offset + i) % source.size()));
+            if (track.videoId != null && track.videoId.length() > 0 && used.add(track.videoId)) {
+                seeds.add(track);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void refreshForYou(List<Track> seeds) {
+        List<String> ids = new ArrayList<String>(seeds.size());
+        for (Track seed : seeds) ids.add(seed.videoId);
+        if (!ids.equals(forYouSeedIds)) {
+            forYouSeedIds.clear();
+            forYouSeedIds.addAll(ids);
+            forYouResults = null;
+            forYouRetryAt = 0;
+            if (forYouTask != null) {
+                forYouTask.cancel(true);
+                forYouTask = null;
+            }
+            forYouTracks.removeAllViews();
+        }
+        forYouSection.setVisibility(seeds.isEmpty() ? View.GONE : View.VISIBLE);
+        if (seeds.isEmpty() || forYouTask != null || forYouResults != null) return;
+        if (android.os.SystemClock.elapsedRealtime() < forYouRetryAt) return;
+
+        Set<String> excluded = new HashSet<String>(ids);
+        for (PlaylistStore.Playlist playlist : PlaylistStore.all()) {
+            for (Track track : playlist.tracks) excluded.add(track.videoId);
+        }
+        for (Track track : HistoryStore.recent()) excluded.add(track.videoId);
+        forYouStatus.setText(R.string.for_you_loading);
+        forYouStatus.setVisibility(View.VISIBLE);
+        forYouTask = new ForYouTask(seeds, excluded);
+        Tasks.run(forYouTask);
+    }
+
+    private class ForYouTask extends AsyncTask<Void, Void, List<Track>> {
+        private final List<Track> seeds;
+        private final Set<String> seen;
+
+        ForYouTask(List<Track> seeds, Set<String> seen) {
+            this.seeds = seeds;
+            this.seen = seen;
+        }
+
+        @Override protected List<Track> doInBackground(Void... params) {
+            List<Track> results = new ArrayList<Track>();
+            for (Track seed : seeds) {
+                if (isCancelled()) break;
+                try {
+                    int added = 0;
+                    for (Track track : YtApi.related(seed)) {
+                        if (track.videoId != null && track.videoId.length() > 0
+                                && track.lengthSeconds > 0 && track.lengthSeconds <= 30 * 60
+                                && seen.add(track.videoId)) {
+                            results.add(track);
+                            if (++added == 4) break;
+                        }
+                    }
+                } catch (IOException e) {
+                    L.w("For You lookup failed: " + L.describe(e));
+                }
+            }
+            return results;
+        }
+
+        @Override protected void onPostExecute(List<Track> results) {
+            if (forYouTask != this) return;
+            forYouTask = null;
+            if (results.isEmpty()) {
+                forYouRetryAt = android.os.SystemClock.elapsedRealtime() + 60000L;
+                forYouStatus.setText(R.string.for_you_empty);
+            } else {
+                forYouResults = results;
+                forYouStatus.setVisibility(View.GONE);
+                showTrackCards(forYouTracks, results);
+            }
         }
     }
 

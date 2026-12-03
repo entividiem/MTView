@@ -1047,12 +1047,12 @@ public class PlaybackService extends Service
 
     // ---------------------------------------------------------------- prebuffer
 
+    void prebufferSettingChanged() {
+        if (!Settings.prebufferNext(this)) dropNext(false);
+    }
+
     private void maybePrebuffer() {
-        if (Build.VERSION.SDK_INT < 16) {
-            // The Android 4.0 media server cannot keep two HTTP streams going: with the next song
-            // loading beside the current one it died mid-song ("media server died, error 100").
-            return;
-        }
+        if (!Settings.prebufferNext(this)) return;
         if (nextPlayer != null || nextResolveTask != null || player == null || !Settings.autoplay(this)) {
             return;
         }

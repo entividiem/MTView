@@ -19,8 +19,6 @@
     <string name="cd_play">Play or pause</string>
 
     <string name="settings_title">Settings</string>
-    <string name="pref_material_title">Material style</string>
-    <string name="pref_material_summary">Android 5.0 and newer: Material look instead of Holo</string>
     <string name="cat_playback">Playback</string>
     <string name="cat_appearance">Appearance</string>
     <string name="pref_notif_progress_title">Progress in notification</string>
@@ -56,8 +54,6 @@
     <string name="pref_viz_fps_title">Frame rate</string>
     <string name="pref_viz_fps_summary">Battery saver redraws half as often (good for old phones)</string>
     <string name="visualizer_denied">The visualiser needs the permission</string>
-    <string name="pref_light_title">Light theme</string>
-    <string name="pref_light_summary">use Holo-Light why not</string>
     <string name="menu_playlists">Playlists</string>
     <string name="playlists_title">Playlists</string>
     <string name="playlists_empty">No playlists yet.\nTap \"New playlist\" or long-press a song in the search results.</string>
@@ -85,6 +81,9 @@
     <string name="cd_next">Next track</string>
     <string name="recent_title">Recently played</string>
     <string name="quick_play">Quick Play</string>
+    <string name="for_you">For You</string>
+    <string name="for_you_loading">Finding related music…</string>
+    <string name="for_you_empty">No related tracks available right now.</string>
     <string name="cd_close">Stop playback</string>
 
     <plurals name="track_count">
@@ -194,4 +193,15 @@
     <string name="takeout_unreadable">Could not open the selected file.</string>
     <string name="takeout_empty">No YouTube playlist or library tracks found.</string>
     <string name="takeout_imported">Imported %1$d lists with %2$d tracks.</string>
+    <string name="pref_theme_title">Theme</string>
+    <string name="theme_black">Black</string>
+    <string name="theme_white">White</string>
+    <string name="theme_holo">Holo</string>
+    <string name="theme_holo_light">Holo Light</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_light">Material Light</string>
+    <string name="theme_device">Device Default</string>
+    <string name="theme_device_light">Device Default Light</string>
+    <string name="pref_prebuffer_title">Pre-buffer next track</string>
+    <string name="pref_prebuffer_summary">Prepare the next track while the current one plays. Older Android versions may have playback problems.</string>
 </resources>

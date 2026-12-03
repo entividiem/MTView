@@ -7,6 +7,11 @@
             android:summary="@string/pref_autoplay_summary"
             android:title="@string/pref_autoplay_title" />
         <CheckBoxPreference
+            android:key="prebuffer_next"
+            android:dependency="autoplay"
+            android:title="@string/pref_prebuffer_title"
+            android:summary="@string/pref_prebuffer_summary" />
+        <CheckBoxPreference
             android:defaultValue="true"
             android:key="notification_progress"
             android:summary="@string/pref_notif_progress_summary"
@@ -74,16 +79,7 @@
             android:key="viz_fps"
             android:summary="@string/pref_viz_fps_summary"
             android:title="@string/pref_viz_fps_title" />
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="light_theme"
-            android:summary="@string/pref_light_summary"
-            android:title="@string/pref_light_title" />
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="material_theme"
-            android:summary="@string/pref_material_summary"
-            android:title="@string/pref_material_title" />
+        <ListPreference android:key="theme" android:title="@string/pref_theme_title" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/cat_widgets">

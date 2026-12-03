@@ -9,7 +9,9 @@ import android.os.Bundle;
 import android.preference.CheckBoxPreference;
 import android.preference.Preference;
 import android.preference.PreferenceActivity;
-import android.preference.PreferenceGroup;
+import android.preference.ListPreference;
+
+import java.util.ArrayList;
 import android.widget.Toast;
 
 /** More settings can simply be added to res/xml/settings.xml. */
@@ -26,6 +28,7 @@ public class SettingsActivity extends PreferenceActivity
         super.onCreate(null);
         setTitle(R.string.settings_title);
         addPreferencesFromResource(R.xml.settings);
+        ((CheckBoxPreference) findPreference(Settings.KEY_PREBUFFER)).setChecked(Settings.prebufferNext(this));
         bindClear(Settings.KEY_CLEAR_HISTORY, R.string.clear_history_confirm, R.string.history_cleared, true);
         bindClear(Settings.KEY_CLEAR_PLAYLISTS, R.string.clear_playlists_confirm, R.string.playlists_cleared, false);
         findPreference("show_instances").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
@@ -40,10 +43,24 @@ public class SettingsActivity extends PreferenceActivity
                 return true;
             }
         });
-        if (Build.VERSION.SDK_INT < 21) {
-            PreferenceGroup appearance = (PreferenceGroup) findPreference("cat_appearance");
-            appearance.removePreference(findPreference(Settings.KEY_MATERIAL));
+        configureThemePicker();
+    }
+
+    private void configureThemePicker() {
+        ListPreference picker = (ListPreference) findPreference(Settings.KEY_THEME);
+        ArrayList<CharSequence> labels = new ArrayList<CharSequence>();
+        ArrayList<CharSequence> values = new ArrayList<CharSequence>();
+        for (Settings.Theme theme : Settings.Theme.values()) {
+            if (theme.supported()) {
+                labels.add(getText(theme.label));
+                values.add(theme.name());
+            }
         }
+        picker.setEntries(labels.toArray(new CharSequence[labels.size()]));
+        picker.setEntryValues(values.toArray(new CharSequence[values.size()]));
+        Settings.Theme selected = Settings.selectedTheme(this);
+        picker.setValue(selected.name());
+        picker.setSummary(selected.label);
     }
 
     private void showInstances() {
@@ -142,6 +159,10 @@ public class SettingsActivity extends PreferenceActivity
 
     @Override
     public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+        if (Settings.KEY_PREBUFFER.equals(key)) {
+            PlaybackService playback = PlaybackService.get();
+            if (playback != null) playback.prebufferSettingChanged();
+        }
         if (Settings.KEY_VISUALIZER.equals(key) && prefs.getBoolean(key, false)
                 && !Settings.hasMicPermission(this) && Build.VERSION.SDK_INT >= 23) {
             requestPermissions(new String[] {android.Manifest.permission.RECORD_AUDIO}, 1);
@@ -149,7 +170,7 @@ public class SettingsActivity extends PreferenceActivity
         if (Settings.KEY_WIDGET_STYLE.equals(key) || Settings.KEY_WIDGET_HC_STYLE.equals(key)) {
             PlayerWidget.refresh(getApplicationContext());
         }
-        if (Settings.KEY_LIGHT.equals(key) || Settings.KEY_MATERIAL.equals(key)) {
+        if (Settings.KEY_THEME.equals(key)) {
             Settings.restartIfChanged(this, appliedTheme);
         }
     }

@@ -8,8 +8,8 @@ android {
         applicationId "com.ntvdm.mtview"
         minSdkVersion 9
         targetSdkVersion 26
-        versionCode 10
-        versionName "2.2"
+        versionCode 15
+        versionName "2.4.3"
     }
 
     buildTypes {

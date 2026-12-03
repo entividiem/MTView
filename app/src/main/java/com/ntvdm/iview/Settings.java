@@ -13,8 +13,10 @@ final class Settings {
     static String legacyConversion(Context context) {
         return context == null ? "auto" : prefs(context).getString("legacy_conversion", "auto");
     }
-    static final String KEY_LIGHT = "light_theme";
+    static final String KEY_THEME = "theme";
+    private static final String KEY_LIGHT = "light_theme";
     static final String KEY_AUTOPLAY = "autoplay";
+    static final String KEY_PREBUFFER = "prebuffer_next";
     static final String KEY_NOTIF_PROGRESS = "notification_progress";
     static final String KEY_WIDGET_STYLE = "widget_style";           // regular widget: dark / light
     static final String KEY_WIDGET_HC_STYLE = "widget_style_hc";     // Honeycomb widget: dark / light
@@ -33,7 +35,7 @@ final class Settings {
     static final int REPEAT_OFF = 2;
     static final String KEY_CLEAR_HISTORY = "clear_history";
     static final String KEY_CLEAR_PLAYLISTS = "clear_playlists";
-    static final String KEY_MATERIAL = "material_theme";   // Android 5.0+ only
+    private static final String KEY_MATERIAL = "material_theme";   // Android 5.0+ only
 
     private static boolean light;
 
@@ -181,6 +183,11 @@ final class Settings {
     }
 
     /** Search results continue with related songs (default) instead of the next result. */
+    static boolean prebufferNext(Context context) {
+        // Older media servers can fail when two HTTP streams are active.
+        return prefs(context).getBoolean(KEY_PREBUFFER, Build.VERSION.SDK_INT >= 16);
+    }
+
     static boolean autoplay(Context context) {
         try {
             return prefs(context).getBoolean(KEY_AUTOPLAY, true);
@@ -216,41 +223,76 @@ final class Settings {
         return PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
     }
 
-    /** 0 = default dark Holo, bit 1 = light, bit 2 = Material (Android 5.0+). */
-    private static int themeKey(Context context) {
+    enum Theme {
+        BLACK(R.string.theme_black, R.style.AppThemeBlack, 1, false),
+        WHITE(R.string.theme_white, R.style.AppThemeWhite, 1, true),
+        HOLO(R.string.theme_holo, R.style.AppTheme, 11, false),
+        HOLO_LIGHT(R.string.theme_holo_light, R.style.AppThemeLight, 11, true),
+        MATERIAL(R.string.theme_material, R.style.AppThemeMaterial, 21, false),
+        MATERIAL_LIGHT(R.string.theme_material_light, R.style.AppThemeMaterialLight, 21, true),
+        DEVICE_DEFAULT(R.string.theme_device, R.style.AppThemeDeviceDefault, 9, false),
+        DEVICE_DEFAULT_LIGHT(R.string.theme_device_light, R.style.AppThemeDeviceDefaultLight, 9, true);
+
+        final int label;
+        final int style;
+        final int minApi;
+        final boolean light;
+
+        Theme(int label, int style, int minApi, boolean light) {
+            this.label = label;
+            this.style = style;
+            this.minApi = minApi;
+            this.light = light;
+        }
+
+        boolean supported() {
+            return Build.VERSION.SDK_INT >= minApi;
+        }
+    }
+
+    static Theme selectedTheme(Context context) {
         try {
             SharedPreferences p = prefs(context);
-            int key = p.getBoolean(KEY_LIGHT, false) ? 1 : 0;
-            if (Build.VERSION.SDK_INT >= 21 && p.getBoolean(KEY_MATERIAL, false)) {
-                key |= 2;
+            String selection = p.getString(KEY_THEME, null);
+            for (Theme theme : Theme.values()) {
+                if (theme.name().equals(selection) && theme.supported()) return theme;
             }
-            return key;
+            boolean oldLight = p.getBoolean(KEY_LIGHT, false);
+            if (Theme.MATERIAL.supported() && p.getBoolean(KEY_MATERIAL, false)) {
+                return oldLight ? Theme.MATERIAL_LIGHT : Theme.MATERIAL;
+            }
+            return defaultTheme(oldLight);
         } catch (RuntimeException e) {
-            return 0;
+            return defaultTheme(false);
         }
     }
 
-    /** Call in onCreate before super.onCreate / setContentView: applies the chosen theme. */
+    private static Theme defaultTheme(boolean light) {
+        if (Theme.HOLO.supported()) return light ? Theme.HOLO_LIGHT : Theme.HOLO;
+        return light ? Theme.WHITE : Theme.BLACK;
+    }
+
+    /** Apply before the activity inflates its views. */
     static int apply(Activity activity) {
-        int key = themeKey(activity);
-        light = (key & 1) != 0;
-        if (key == 1) {
-            activity.setTheme(R.style.AppThemeLight);
-        } else if (key == 2) {
-            activity.setTheme(R.style.AppThemeMaterial);
-        } else if (key == 3) {
-            activity.setTheme(R.style.AppThemeMaterialLight);
+        Theme theme = selectedTheme(activity);
+        light = theme.light;
+        activity.setTheme(theme.style);
+        if (Build.VERSION.SDK_INT < 14 && (theme == Theme.DEVICE_DEFAULT || theme == Theme.DEVICE_DEFAULT_LIGHT)) {
+            String suffix = theme.light ? ".Light" : "";
+            int platform = activity.getResources().getIdentifier("Theme.DeviceDefault" + suffix, "style", "android");
+            if (platform == 0) {
+                platform = activity.getResources().getIdentifier("SEMCTheme" + suffix, "style", "android");
+            }
+            if (platform != 0) activity.getTheme().applyStyle(platform, true);
         }
-        return key;
+        return theme.ordinal();
     }
 
-    /** Call in onResume: restarts the screen when the theme was changed in the settings meanwhile. */
+    /** Restarts the screen when the theme was changed in settings. */
     static void restartIfChanged(Activity activity, int appliedTheme) {
-        int now = themeKey(activity);
-        if (now == appliedTheme) {
-            return;
-        }
-        light = (now & 1) != 0;
+        Theme now = selectedTheme(activity);
+        if (now.ordinal() == appliedTheme) return;
+        light = now.light;
         // Not recreate(): it restores the old window state into the new theme, and Holo's
         // ActionBarView state cannot be restored into Material's Toolbar (crash on Android 5+).
         Intent again = activity.getIntent();
